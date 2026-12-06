@@ -1,0 +1,25 @@
+name: opencart-docker
+services:
+  database:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: opencart
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - database_data:/var/lib/mysql
+    restart: unless-stopped
+
+  opencart:
+    image: aamservices/opencart:3.0.3.8
+    ports:
+      - "8081:80"
+    volumes:
+      - opencart_html:/var/www
+    depends_on:
+      - database
+    restart: unless-stopped
+
+volumes:
+  database_data:
+  opencart_html:

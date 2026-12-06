@@ -18,6 +18,34 @@ Smoke-тесты интернет-магазина [OpenCart](https://www.openca
 - Python 3 и один из браузеров: Chrome, Firefox или Edge. Selenium драйвер подтягивает его сам, отдельная установка не требуется.
 - Запущенный магазин OpenCart 3 с демо-данными. Его адрес передаётся через `--base_url`.
 
+## Как поднять магазин
+
+Нужен Docker Desktop.
+
+```
+cd docker
+docker compose up -d
+```
+
+Магазин откроется на http://localhost:8081. При первом запуске его нужно установить:
+
+1. Пройти установщик. База: драйвер MySQLi, хост `database`, пользователь `root`,
+   пароль `root`, база `opencart`. Придумать логин и пароль.
+2. В админке: System → Settings → Edit → вкладка Server → Use SEO URLs → Yes.
+3. Включить ЧПУ-адреса на стороне веб-сервера:
+
+```
+docker compose cp htaccess.txt opencart:/var/www/html/.htaccess
+docker compose exec opencart a2enmod rewrite
+docker compose restart opencart
+```
+
+Проверка: страница открывается: http://localhost:8081/desktops
+
+Остановить магазин: `docker compose stop`, запустить снова: `docker compose start`.
+
+Пароль `root` и образ `aamservices/opencart:3.0.3.8` - только для локальных тестов.
+
 ## Запуск
 
 ```
